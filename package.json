@@ -1,0 +1,19 @@
+{
+  "name": "super-calculator",
+  "version": "1.0.0",
+  "description": "Neo-Brutalist Super Calculator - Industrial Grade Mathematics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["calculator", "math", "scientific", "graphing"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

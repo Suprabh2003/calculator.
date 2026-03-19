@@ -1,0 +1,168 @@
+# 🚀 RAILWAY DEPLOYMENT GUIDE
+# Super Calculator - Step by Step Instructions
+
+═══════════════════════════════════════════════════════════════
+  OPTION A: DEPLOY VIA GITHUB (RECOMMENDED)
+═══════════════════════════════════════════════════════════════
+
+## STEP 1: Create a GitHub Repository
+
+1. Go to https://github.com/new
+2. Name it: super-calculator (or any name you like)
+3. Keep it Public or Private (your choice)
+4. Click "Create repository"
+
+## STEP 2: Upload Files to GitHub
+
+### Option A - Using GitHub Web Interface:
+1. Click "uploading an existing file" on your new repo page
+2. Drag and drop ALL these files:
+   - server.js
+   - package.json
+   - railway.toml
+   - Procfile
+   - .gitignore
+   - README.md
+   - public/index.html (create folder first or upload as public/index.html)
+3. Click "Commit changes"
+
+### Option B - Using Git Command Line:
+```bash
+# Navigate to your downloaded folder
+cd railway-calculator
+
+# Initialize git
+git init
+
+# Add all files
+git add .
+
+# Commit
+git commit -m "Initial commit - Super Calculator"
+
+# Add your GitHub repo as remote (replace with YOUR repo URL)
+git remote add origin https://github.com/YOUR_USERNAME/super-calculator.git
+
+# Push to GitHub
+git branch -M main
+git push -u origin main
+```
+
+## STEP 3: Deploy on Railway
+
+1. Go to https://railway.app
+2. Click "Login" → Sign in with GitHub
+3. Click "New Project"
+4. Select "Deploy from GitHub repo"
+5. Find and select your "super-calculator" repository
+6. Railway will automatically detect Node.js and start deploying!
+
+## STEP 4: Get Your Live URL
+
+1. Wait for deployment to complete (usually 1-2 minutes)
+2. Click on your project
+3. Go to "Settings" → "Domains"
+4. Click "Generate Domain"
+5. Your calculator is now live at: https://your-app.railway.app 🎉
+
+
+═══════════════════════════════════════════════════════════════
+  OPTION B: DEPLOY DIRECTLY VIA RAILWAY CLI
+═══════════════════════════════════════════════════════════════
+
+## STEP 1: Install Railway CLI
+
+```bash
+# On macOS
+brew install railway
+
+# On Windows (PowerShell)
+npm install -g @railway/cli
+
+# On Linux
+curl -fsSL https://railway.app/install.sh | sh
+```
+
+## STEP 2: Login to Railway
+
+```bash
+railway login
+```
+(This opens a browser window to authenticate)
+
+## STEP 3: Initialize & Deploy
+
+```bash
+# Navigate to your project folder
+cd railway-calculator
+
+# Initialize Railway project
+railway init
+
+# Deploy!
+railway up
+```
+
+## STEP 4: Get Your URL
+
+```bash
+# Generate a public domain
+railway domain
+
+# Open in browser
+railway open
+```
+
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ "Build failed"
+   → Make sure package.json is in the root folder
+   → Check that all files are uploaded correctly
+
+❌ "Application failed to respond"
+   → Check that server.js uses process.env.PORT
+   → Verify the health check endpoint works
+
+❌ "Cannot find module 'express'"
+   → Railway will run npm install automatically
+   → Make sure package.json lists express as dependency
+
+❌ "Port already in use"
+   → Railway assigns PORT automatically via environment variable
+   → Never hardcode the port number
+
+
+═══════════════════════════════════════════════════════════════
+  PROJECT FILE STRUCTURE
+═══════════════════════════════════════════════════════════════
+
+Your folder should look like this:
+
+railway-calculator/
+├── public/
+│   └── index.html      ← The calculator (main HTML file)
+├── server.js           ← Express server
+├── package.json        ← Dependencies & scripts  
+├── railway.toml        ← Railway config
+├── Procfile            ← Process definition
+├── .gitignore          ← Git ignore rules
+└── README.md           ← Documentation
+
+
+═══════════════════════════════════════════════════════════════
+  QUICK CHECKLIST ✓
+═══════════════════════════════════════════════════════════════
+
+[ ] Downloaded all files from Claude
+[ ] Created GitHub repository
+[ ] Uploaded all files to GitHub
+[ ] Connected Railway to GitHub
+[ ] Deployed the project
+[ ] Generated a public domain
+[ ] Tested the live calculator
+
+🎉 DONE! Your Super Calculator is now live!
+
